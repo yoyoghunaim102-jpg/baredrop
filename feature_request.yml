@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest an improvement or new feature for baredrop
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the workflow gap or friction you encountered.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should this work while keeping baredrop lightweight, single-file, and zero-storage?
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Alignment check
+      options:
+        - label: Works without requiring a backend database or user accounts
+        - label: Preserves end-to-end encryption (ECDH P-256 + AES-256-GCM)
