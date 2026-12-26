@@ -830,7 +830,7 @@
       }
     }
 
-    /* ===== No-Scroll Cockpit Layout & Minimal Beauty ===== */
+    /* ===== Responsive Cockpit Layout (No-Scroll Desktop + Flow Mobile) ===== */
     .cockpit-shell {
       height: 100dvh;
       max-height: 100dvh;
@@ -840,6 +840,65 @@
       padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
       padding-left: max(0.875rem, env(safe-area-inset-left));
       padding-right: max(0.875rem, env(safe-area-inset-right));
+    }
+    @media (max-width: 767px) {
+      .cockpit-shell {
+        height: auto;
+        min-height: 100dvh;
+        max-height: none;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      }
+      /* Unwrap right column so Pairing, Drop Hub, and Transfers reorder cleanly */
+      .cockpit-grid {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .cockpit-grid > div {
+        display: contents;
+      }
+      [data-boot-node="device"] {
+        order: 1;
+      }
+      [data-boot-node="center"] {
+        order: 2;
+      }
+      [data-boot-node="transfers"] {
+        order: 3;
+        flex: none;
+        min-height: 180px;
+      }
+      #dropzone {
+        min-height: 156px;
+        padding: 1.25rem 1rem !important;
+      }
+      .drop-emblem-ring {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        margin-bottom: 0.75rem !important;
+      }
+      #panel-text textarea {
+        min-height: 132px;
+      }
+      .transfers-scroll-area {
+        overflow-y: visible;
+        padding-right: 0;
+        flex: none;
+      }
+      [data-boot-node="transfers"] .scroll-fade-top,
+      [data-boot-node="transfers"] .scroll-fade-bottom,
+      [data-boot-node="transfers"] .dot-scroll-rail {
+        display: none;
+      }
+      [data-boot-node="footer"] {
+        padding-top: 0.25rem;
+        padding-bottom: 0.25rem;
+      }
     }
     @media (min-width: 768px) {
       .cockpit-shell {
